@@ -1,0 +1,294 @@
+/* =========================================================
+   Akasztófa — Halloween sötét téma
+   ========================================================= */
+:root {
+  --bg-0: #07040d;        /* legmélyebb fekete-lila */
+  --bg-1: #120726;
+  --bg-2: #1a0b2e;
+  --text: #ece6f5;        /* csontfehér */
+  --text-dim: #a99dc4;    /* halvány lila-szürke */
+  --pumpkin: #ff7518;     /* tök-narancs */
+  --pumpkin-2: #ff9d3c;
+  --toxic: #6cff4a;       /* mérgező zöld */
+  --blood: #c4131c;       /* vér-vörös */
+  --blood-2: #ff3344;
+  --bone: #e8e2d0;        /* csont */
+  --panel: rgba(28, 14, 46, 0.62);
+  --panel-border: rgba(255, 117, 24, 0.22);
+  --radius: 16px;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --display: "Creepster", "Nosifer", var(--font);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1100px 700px at 78% -8%, #2a0f3e 0%, transparent 60%),
+    radial-gradient(900px 600px at 12% 108%, #1d0b30 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-0) 100%);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Háttér: köd-foltok, hold ---------- */
+.bg-orbs { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.5;
+  animation: drift 18s ease-in-out infinite;
+}
+.orb-1 { width: 360px; height: 360px; left: -90px; top: 8%;
+  background: radial-gradient(circle, #4a1d6e, transparent 70%); }
+.orb-2 { width: 300px; height: 300px; right: -70px; top: 38%;
+  background: radial-gradient(circle, #6e2a14, transparent 70%); animation-delay: -6s; }
+.orb-3 { width: 420px; height: 420px; left: 26%; bottom: -140px;
+  background: radial-gradient(circle, #1f5e2a, transparent 70%); animation-delay: -11s; }
+.moon {
+  position: absolute; right: 7%; top: 6%;
+  width: 130px; height: 130px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff7e0, #d9cf9e 55%, #b3a86f 100%);
+  box-shadow: 0 0 70px 24px rgba(255, 240, 190, 0.28);
+  opacity: 0.85;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(26px, -22px) scale(1.07); }
+}
+
+/* ---------- Lebegő hangulati ikonok ---------- */
+.floaties { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.floatie {
+  position: absolute; font-size: 30px; opacity: 0.55;
+  filter: drop-shadow(0 0 8px rgba(0,0,0,0.6));
+  animation: float 13s ease-in-out infinite;
+}
+.f1 { left: 8%;  top: 22%; animation-delay: 0s; }
+.f2 { left: 88%; top: 64%; font-size: 40px; animation-delay: -3s; }
+.f3 { left: 16%; top: 74%; animation-delay: -6s; }
+.f4 { left: 70%; top: 16%; animation-delay: -9s; }
+.f5 { left: 46%; top: 84%; font-size: 36px; animation-delay: -4.5s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-22px) rotate(5deg); }
+}
+
+/* ---------- Fejléc ---------- */
+.app-header { text-align: center; padding: 30px 16px 6px; }
+.app-title {
+  margin: 0; font-family: var(--display);
+  font-size: clamp(44px, 8vw, 86px); font-weight: 400;
+  letter-spacing: 2px; line-height: 1.05;
+  color: var(--pumpkin);
+  text-shadow: 0 0 14px rgba(255, 117, 24, 0.55), 0 3px 0 #5a1c00, 0 0 42px rgba(196, 19, 28, 0.45);
+}
+.app-subtitle {
+  margin: 8px auto 0; max-width: 620px;
+  color: var(--text-dim); font-size: clamp(14px, 2.4vw, 17px);
+  font-style: italic;
+}
+
+/* ---------- Elrendezés ---------- */
+.layout {
+  flex: 1;
+  width: min(1080px, 94vw);
+  margin: 18px auto 30px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(320px, 1.15fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* ---------- Akasztófa kanavász ---------- */
+.gallows-section { display: flex; justify-content: center; }
+.gallows-stage {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 18px 18px 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5), inset 0 0 60px rgba(108, 255, 74, 0.04);
+  width: 100%;
+}
+#gallows {
+  width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 0 10px rgba(108, 255, 74, 0.18));
+}
+.lives-row {
+  margin-top: 8px; display: flex; align-items: center; justify-content: center;
+  gap: 10px; font-size: 15px; color: var(--text-dim);
+}
+.lives-value { font-weight: 700; color: var(--blood-2); letter-spacing: 0.5px; }
+
+/* ---------- Játéktér ---------- */
+.play-section {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+}
+
+/* Nehézségválasztó */
+.difficulty { display: flex; gap: 10px; margin-bottom: 18px; }
+.diff-btn {
+  flex: 1; padding: 11px 8px; cursor: pointer;
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 11px;
+  transition: all 0.18s ease;
+}
+.diff-btn:hover { color: var(--text); border-color: var(--pumpkin); }
+.diff-btn.is-active {
+  color: #1a0b00; font-weight: 700;
+  background: linear-gradient(160deg, var(--pumpkin-2), var(--pumpkin));
+  border-color: var(--pumpkin-2);
+  box-shadow: 0 0 20px rgba(255, 117, 24, 0.45);
+}
+
+/* A rejtett szó kirajzolása */
+.word-display {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+  gap: 9px 10px; min-height: 70px; margin: 6px 0 14px;
+}
+.letter-slot {
+  min-width: 30px; padding: 0 4px;
+  font-size: 30px; font-weight: 700; text-align: center;
+  border-bottom: 3px solid var(--text-dim);
+  line-height: 1.25; color: var(--toxic);
+  text-shadow: 0 0 10px rgba(108, 255, 74, 0.5);
+  transition: color 0.2s ease;
+}
+.letter-slot.revealed { animation: pop 0.28s ease; }
+.letter-slot.space { border-bottom: none; min-width: 18px; }
+.letter-slot.miss-reveal { color: var(--blood-2); text-shadow: 0 0 10px rgba(255,51,68,0.6); }
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.status-msg {
+  text-align: center; min-height: 22px; margin: 0 0 16px;
+  font-size: 16px; color: var(--text-dim);
+}
+
+/* Billentyűzet */
+.keyboard {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+}
+.key {
+  min-width: 38px; height: 42px; padding: 0 8px;
+  font-family: inherit; font-size: 16px; font-weight: 600;
+  color: var(--text); cursor: pointer;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 9px;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+.key:hover:not(:disabled) { background: rgba(255,117,24,0.22); border-color: var(--pumpkin); transform: translateY(-2px); }
+.key:disabled { cursor: default; opacity: 0.95; }
+.key.correct {
+  color: #06210a; background: linear-gradient(160deg, #8dff6a, #3fbf2a);
+  border-color: #8dff6a; box-shadow: 0 0 14px rgba(108,255,74,0.5);
+}
+.key.wrong {
+  color: #fff; background: linear-gradient(160deg, var(--blood-2), var(--blood));
+  border-color: var(--blood-2); opacity: 0.7; text-decoration: line-through;
+}
+.key.digraph { background: rgba(255,117,24,0.12); border-color: rgba(255,117,24,0.35); }
+
+/* Vezérlők */
+.controls {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Gombok */
+.btn {
+  font-family: inherit; font-size: 16px; font-weight: 700;
+  padding: 11px 20px; border: none; border-radius: 11px; cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  color: #1a0b00;
+  background: linear-gradient(160deg, var(--pumpkin-2), var(--pumpkin));
+  box-shadow: 0 8px 22px rgba(255, 117, 24, 0.4);
+}
+.btn-primary:hover { filter: brightness(1.08); box-shadow: 0 10px 28px rgba(255,117,24,0.55); }
+
+/* Kapcsoló (a sorsoló mintájára) */
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch-track {
+  position: relative; width: 46px; height: 26px; border-radius: 999px;
+  background: rgba(255,255,255,0.16); transition: background 0.2s ease;
+}
+.switch-track::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s ease;
+}
+.switch input:checked + .switch-track { background: linear-gradient(160deg, var(--pumpkin-2), var(--pumpkin)); }
+.switch input:checked + .switch-track::after { transform: translateX(20px); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--pumpkin-2); outline-offset: 2px; }
+.switch-label { font-size: 15px; color: var(--text-dim); }
+
+/* ---------- Játék vége modal ---------- */
+.end-modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 2, 10, 0.78); backdrop-filter: blur(6px);
+  animation: fadeIn 0.25s ease;
+}
+.end-modal[hidden] { display: none; }
+.end-card {
+  width: min(420px, 90vw); text-align: center;
+  padding: 34px 28px; border-radius: 22px;
+  background: linear-gradient(160deg, var(--bg-2), var(--bg-0));
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 26px 70px rgba(0,0,0,0.7), 0 0 60px rgba(196,19,28,0.25);
+  animation: rise 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.end-emoji { font-size: 64px; margin: 0 0 6px; }
+.end-title {
+  margin: 0 0 18px; font-family: var(--display); font-weight: 400;
+  font-size: 38px; letter-spacing: 1px;
+}
+.end-title.win { color: var(--toxic); text-shadow: 0 0 18px rgba(108,255,74,0.5); }
+.end-title.lose { color: var(--blood-2); text-shadow: 0 0 18px rgba(255,51,68,0.55); }
+.end-word-label { margin: 0; color: var(--text-dim); font-size: 14px; }
+.end-word {
+  margin: 4px 0 24px; font-size: 30px; font-weight: 700;
+  color: var(--bone); letter-spacing: 2px;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* ---------- Lábléc ---------- */
+.app-footer { text-align: center; padding: 14px; color: var(--text-dim); font-size: 13px; }
+
+/* ---------- Reszponzív ---------- */
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; gap: 22px; }
+  .gallows-section { order: -1; }
+  .gallows-stage { max-width: 380px; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .floatie { animation: none; }
+  .letter-slot.revealed, .end-card, .end-modal { animation: none; }
+}

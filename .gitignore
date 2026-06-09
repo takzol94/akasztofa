@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Szerkesztők
+.vscode/
+.idea/
+*.swp
+
+# Ideiglenes fájlok
+*.tmp
+*.log

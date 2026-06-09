@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💀 Akasztófa — Magyar szójáték</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Háttér díszítő elemek: köd-foltok és lebegő hangulati ikonok -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="moon"></span>
+  </div>
+  <div class="floaties" aria-hidden="true">
+    <span class="floatie f1">🦇</span>
+    <span class="floatie f2">🎃</span>
+    <span class="floatie f3">🕷️</span>
+    <span class="floatie f4">🦇</span>
+    <span class="floatie f5">👻</span>
+  </div>
+
+  <header class="app-header">
+    <h1 class="app-title">💀 Akasztófa</h1>
+    <p class="app-subtitle">Találd ki a rejtett szót, mielőtt a kötél megfeszül…</p>
+  </header>
+
+  <main class="layout">
+    <!-- Bal oldal: az akasztófa rajza -->
+    <section class="gallows-section" aria-label="Akasztófa">
+      <div class="gallows-stage">
+        <canvas id="gallows" width="420" height="460" aria-label="Akasztófa rajza"></canvas>
+        <div class="lives-row" aria-hidden="true">
+          <span class="lives-label">Hibák:</span>
+          <span id="livesValue" class="lives-value">0 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jobb oldal: a játék -->
+    <section class="play-section" aria-label="Játéktér">
+      <!-- Nehézségválasztó -->
+      <div class="difficulty" role="group" aria-label="Nehézségi szint">
+        <button class="diff-btn is-active" type="button" data-diff="konnyu">Könnyű</button>
+        <button class="diff-btn" type="button" data-diff="kozepes">Közepes</button>
+        <button class="diff-btn" type="button" data-diff="nehez">Nehéz</button>
+      </div>
+
+      <!-- A kitalálandó szó -->
+      <div id="wordDisplay" class="word-display" aria-live="polite" aria-label="A rejtett szó"></div>
+
+      <p id="statusMsg" class="status-msg" role="status" aria-live="polite">Válassz egy betűt!</p>
+
+      <!-- Képernyő-billentyűzet (JS tölti fel) -->
+      <div id="keyboard" class="keyboard" role="group" aria-label="Betűk"></div>
+
+      <div class="controls">
+        <button id="newGameBtn" class="btn btn-primary" type="button">🔄 Új játék</button>
+        <label class="switch">
+          <input id="soundToggle" type="checkbox" checked />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-label">🔊 Hangeffektek</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <!-- Játék vége panel (modal) -->
+  <div id="endModal" class="end-modal" hidden>
+    <div class="end-card" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <p id="endEmoji" class="end-emoji">💀</p>
+      <p id="endTitle" class="end-title"></p>
+      <p class="end-word-label">A szó:</p>
+      <p id="endWord" class="end-word"></p>
+      <div class="end-actions">
+        <button id="endAgainBtn" class="btn btn-primary" type="button">🔄 Új játék</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span>Komor szórakozás · Boldog rettegést! 🕯️</span>
+  </footer>
+
+  <script src="szavak.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
